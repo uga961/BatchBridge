@@ -26,6 +26,9 @@ const envSchema = z.object({
   BOOTSTRAP_SUPER_ADMIN_PASSWORD: z.string().optional(),
   EMAIL_PROVIDER: z.enum(['console', 'smtp', 'resend']).default('console'),
   EMAIL_FROM: z.string().default('noreply@batchbridge.local'),
+  EMAIL_RESEND_API_KEY: z.string().optional(),
+  FIREBASE_PROJECT_ID: z.string().optional(),
+  FIREBASE_SERVICE_ACCOUNT_JSON: z.string().optional(),
   SCHEDULER_ENABLED: z
     .enum(['true', 'false'])
     .default('true')

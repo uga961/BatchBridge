@@ -46,7 +46,11 @@ import { registerSettingsRoutes } from './modules/settings/settings.routes.js';
 import { registerConfirmationRoutes } from './modules/transfers/confirmations.routes.js';
 import { createConfirmationsService } from './modules/transfers/confirmations.service.js';
 import { registerUserRoutes } from './modules/users/users.routes.js';
-import { ConsoleEmailProvider, type EmailProvider } from './services/email.service.js';
+import {
+  createEmailProvider,
+  type EmailProvider,
+} from './services/email.service.js';
+import { createFcmDispatcher } from './services/fcm.service.js';
 import { SYSTEM_CLOCK, type Clock } from './services/settings.service.js';
 
 export interface BuildAppOptions {
@@ -146,8 +150,8 @@ export async function buildApp(options: BuildAppOptions): Promise<BuiltApp> {
   });
 
   const clock = options.clock ?? SYSTEM_CLOCK;
-  const emailProvider =
-    options.emailProvider ?? new ConsoleEmailProvider(env.NODE_ENV === 'test');
+  const emailProvider = options.emailProvider ?? createEmailProvider(env);
+  const fcmDispatcher = createFcmDispatcher(dbCtx, env);
   const guards = createAuthGuards(dbCtx, env);
   const authService = createAuthService({ dbCtx, env, emailProvider });
   const participationService = createParticipationService(dbCtx, clock);
@@ -160,7 +164,12 @@ export async function buildApp(options: BuildAppOptions): Promise<BuiltApp> {
   const contributionsService = createContributionsService(dbCtx, clock);
   const confirmationsService = createConfirmationsService(dbCtx, clock);
   const disputesService = createDisputesService(dbCtx, clock);
-  const schedulerService = createSchedulerService(dbCtx, clock);
+  const schedulerService = createSchedulerService(
+    dbCtx,
+    clock,
+    undefined,
+    fcmDispatcher,
+  );
 
   await app.register(
     async (api) => {

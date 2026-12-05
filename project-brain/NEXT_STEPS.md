@@ -1,13 +1,9 @@
 # NEXT_STEPS.md
 
-## Phase 8 — Production Deployment & Signed Release Checklist
+## Final Go-Live Steps
 
-1. **Provision External Production Services:**
-   - Create Turso production database (`libsql://...`) + auth token and run `npm run db:migrate && npm run db:seed` with `BOOTSTRAP_SUPER_ADMIN_*` env vars.
-   - Configure Firebase project (`google-services.json` for Android & `FIREBASE_SERVICE_ACCOUNT_JSON` for backend FCM dispatch) and transactional email provider (`smtp` or `resend`).
-   - Deploy backend to persistent Node 22 host with `TZ=Asia/Kolkata` and `NODE_ENV=production`.
-2. **Create GitHub Remote & Secrets:**
-   - Create GitHub repository via `gh repo create`, push `main` and `develop`.
-   - Configure `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`, `ANDROID_KEY_ALIAS`, and `PROD_API_BASE_URL` in GitHub Repository Secrets.
-3. **Tag & Release:**
-   - Push semantic tag `v0.1.0` (or `v1.0.0`) to trigger `.github/workflows/release-apk.yml` and publish the signed Android APK on GitHub Releases.
+1. **GitHub Remote & Release Tag:**
+   - Create GitHub repository (`private` or `public`), push `main` and `develop`.
+   - Add Android signing secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`, `ANDROID_KEY_ALIAS`, `PROD_API_BASE_URL`) and push `v0.1.0` tag to publish the signed APK GitHub Release.
+2. **External Production Credentials:**
+   - Supply `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `EMAIL_RESEND_API_KEY`, `FIREBASE_PROJECT_ID`, `FIREBASE_SERVICE_ACCOUNT_JSON`, and `BOOTSTRAP_SUPER_ADMIN_*` to your container host (Render / Fly / VPS via `apps/backend/Dockerfile` or `render.yaml`).

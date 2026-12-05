@@ -15,6 +15,7 @@ import { createAvailabilityService } from '../modules/availability/availability.
 import { createDrawEngineService } from '../modules/draws/draw-engine.service.js';
 import { createInvitationsService } from '../modules/invitations/invitations.service.js';
 import { createConfirmationsService } from '../modules/transfers/confirmations.service.js';
+import type { FcmDispatcher } from '../services/fcm.service.js';
 import {
   getTargetDeadlinesUtc,
   loadScheduleRules,
@@ -34,6 +35,7 @@ export function createSchedulerService(
   dbCtx: DbContext,
   clock: Clock,
   workerId = `worker-${crypto.randomUUID().slice(0, 8)}`,
+  fcmDispatcher?: FcmDispatcher,
 ) {
   const availabilitySvc = createAvailabilityService(dbCtx, clock);
   const drawSvc = createDrawEngineService(dbCtx, clock);
@@ -229,6 +231,10 @@ export function createSchedulerService(
           .where(eq(backgroundJobs.id, claimed.id));
         failed += 1;
       }
+    }
+
+    if (fcmDispatcher) {
+      await fcmDispatcher.flushPending(50);
     }
 
     return { processed, failed };

@@ -2,7 +2,6 @@
 
 | ID | Severity | Area | Description | Status / Mitigation |
 |---|---|---|---|---|
-| KI-001 | Resolved | Local Toolchain | Flutter `3.50.2` (Dart `3.14.2`) was missing initially and is now installed at `/home/uga961/.local/flutter` (symlinked in `/home/uga961/.local/bin`). | `flutter analyze` and `flutter test` run locally cleanly. |
-| KI-002 | Low | Android SDK Local | Local Android SDK / `adb` is not installed on this workstation; local `flutter build apk` is delegated to GitHub Actions (`.github/workflows/ci.yml` & `release-apk.yml`). | Install Android command-line tools locally if local APK compilation is desired. |
-| KI-003 | Info | External Integrations | FCM push dispatch currently persists notifications in `notifications` (`fcm_status = 'PENDING'`) and email uses `ConsoleEmailProvider` until production Firebase & SMTP/Resend credentials are supplied. | Plug credentials into `.env` / deployment secrets in Phase 8. |
-| KI-004 | Info | Git Hooks | Global `core.hookspath` points to `ggshield` secret scanner. | Beneficial safeguard; keep all secrets out of Git. |
+| KI-001 | Resolved | Local Toolchain | Flutter `3.50.2` and Android SDK (`36.0.0`, NDK `28.2`, CMake `3.22.1`) are installed locally under `/home/uga961/.local/`. | `flutter analyze`, `flutter test`, and `flutter build apk --release` run locally. |
+| KI-002 | Info | External Prod Credentials | Production Turso URL/token, Firebase FCM service account JSON, Resend API key, and Android release signing keystore are not provisioned yet. | Dev/test use local libSQL, console email, and debug APK signing; configure prod secrets for live release. |
+| KI-003 | Info | Git Remote | Git repo is initialized locally (`main` & `develop` branches), awaiting GitHub remote creation & push. | Create repo with `gh repo create` once visibility (`private` vs `public`) is confirmed. |

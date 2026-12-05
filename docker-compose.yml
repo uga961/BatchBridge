@@ -1,0 +1,19 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      TZ: Asia/Kolkata
+      TURSO_DATABASE_URL: file:/data/batchbridge.db
+    volumes:
+      - batchbridge_data:/data
+    restart: unless-stopped
+
+volumes:
+  batchbridge_data:
