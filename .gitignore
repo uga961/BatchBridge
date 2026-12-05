@@ -1,0 +1,50 @@
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+build/
+coverage/
+.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+key.properties
+firebase-service-account*.json
+google-services.json
+GoogleService-Info.plist
+
+# Local Databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+local.db*
+
+# Flutter / Dart / Android
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+apps/mobile/.android/
+apps/mobile/build/
+apps/mobile/android/.gradle/
+apps/mobile/android/local.properties
+apps/mobile/android/app/build/
+*.apk
+*.aab
+
+# Logs & OS
+logs/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
